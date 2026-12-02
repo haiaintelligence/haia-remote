@@ -16,6 +16,8 @@ pub fn hash(password: &str) -> String {
 
 #[allow(dead_code)]
 pub fn verify(password: &str) -> bool {
-    let expected = env!("UCSN_SETTINGS_HASH");
+    // option_env: este arquivo também é compilado dentro do build.rs,
+    // onde o hash ainda não existe.
+    let expected = option_env!("UCSN_SETTINGS_HASH").unwrap_or("");
     !expected.is_empty() && hash(password) == expected
 }
