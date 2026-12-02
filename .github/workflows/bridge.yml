@@ -6,6 +6,8 @@ on:
   workflow_call:
 
 env:
+  # Haia: senha da engrenagem (vira hash no build.rs; nunca fica no código)
+  SENHA_CONFIG: ${{ secrets.SENHA_CONFIG }}
   CARGO_EXPAND_VERSION: "1.0.95"
   FLUTTER_VERSION: "3.22.3"
   FLUTTER_RUST_BRIDGE_VERSION: "1.80.1"

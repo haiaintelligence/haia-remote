@@ -77,7 +77,22 @@ fn install_android_deps() {
     println!("cargo:rustc-link-lib=OpenSLES");
 }
 
+#[path = "src/ucsn_password.rs"]
+mod ucsn_password;
+
+fn settings_password_hash() {
+    println!("cargo:rerun-if-env-changed=SENHA_CONFIG");
+    println!("cargo:rerun-if-changed=src/ucsn_password.rs");
+    let password = std::env::var("SENHA_CONFIG").unwrap_or_default();
+    if password.is_empty() {
+        println!("cargo:warning=SENHA_CONFIG nao definido: a engrenagem nao abre neste build");
+    }
+    let hash = if password.is_empty() { String::new() } else { ucsn_password::hash(&password) };
+    println!("cargo:rustc-env=UCSN_SETTINGS_HASH={}", hash);
+}
+
 fn main() {
+    settings_password_hash();
     hbb_common::gen_version();
     install_android_deps();
     #[cfg(all(windows, feature = "inline"))]

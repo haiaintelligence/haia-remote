@@ -378,7 +378,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
 
   void _tryOpenSettings(
       BuildContext dialogContext, TextEditingController ctrl) {
-    if (ctrl.text == '@78UCsn22') {
+    if (bind.mainVerifySettingsPassword(password: ctrl.text)) {
       Navigator.pop(dialogContext);
       Navigator.of(context).push(MaterialPageRoute(
         fullscreenDialog: true,
