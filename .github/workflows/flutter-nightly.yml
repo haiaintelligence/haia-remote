@@ -7,6 +7,10 @@ on:
   #   - cron: "0 0 * * *"
   workflow_dispatch:
 
+# Haia: o repositório nasce com token só leitura; publicar a release precisa de escrita.
+permissions:
+  contents: write
+
 jobs:
   run-flutter-nightly-build:
     uses: ./.github/workflows/flutter-build.yml
