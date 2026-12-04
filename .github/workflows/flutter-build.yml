@@ -576,7 +576,7 @@ jobs:
             }
           - {
               target: aarch64-apple-darwin,
-              os: macos-15, # macos-14 foi desativado pelo GitHub
+              os: macos-26, # macos-15 arm sem capacidade no GitHub (dez/2026)
               # extra-build-args: "--disable-flutter-texture-render", # disable this for mac, because we see a lot of users reporting flickering both on arm and x64, and we can not confirm if texture rendering has better performance if htere is no vram, https://github.com/rustdesk/rustdesk/issues/6296
               extra-build-args: "--screencapturekit",
               arch: aarch64,
