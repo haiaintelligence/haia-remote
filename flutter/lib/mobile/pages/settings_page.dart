@@ -956,6 +956,19 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
                 title: Text(translate("Version: ") + version),
                 leading: Icon(Icons.info)),
             SettingsTile(
+                onPressed: (context) async {
+                  await launchUrl(Uri.parse('mailto:haiaintelligence@gmail.com'));
+                },
+                title: Text('Suporte'),
+                value: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 8),
+                  child: Text('haiaintelligence@gmail.com',
+                      style: TextStyle(
+                        decoration: TextDecoration.underline,
+                      )),
+                ),
+                leading: Icon(Icons.email)),
+            SettingsTile(
                 title: Text(translate("Build Date")),
                 value: Padding(
                   padding: EdgeInsets.symmetric(vertical: 8),
@@ -1079,6 +1092,10 @@ void showAbout(OverlayDialogManager dialogManager) {
       title: Text('${translate('About')} ${bind.mainGetAppNameSync()}'),
       content: Wrap(direction: Axis.vertical, spacing: 12, children: [
         Text('Version: $version'),
+        InkWell(
+            onTap: () => launchUrl(Uri.parse('mailto:haiaintelligence@gmail.com')),
+            child: Text('Suporte: haiaintelligence@gmail.com',
+                style: TextStyle(decoration: TextDecoration.underline))),
       ]),
       actions: [],
     );
