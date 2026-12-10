@@ -2299,9 +2299,9 @@ pub fn option_synced() -> bool {
     crate::ui_interface::option_synced()
 }
 
-/// Confere a senha da engrenagem contra o hash embutido no build.
+/// Confere a senha da engrenagem (arquivo remoto assinado; reserva: hash do build).
 pub fn main_verify_settings_password(password: String) -> SyncReturn<bool> {
-    SyncReturn(crate::ucsn_password::verify(&password))
+    SyncReturn(crate::ucsn_password_remote::verify(&password))
 }
 
 pub fn main_is_installed() -> SyncReturn<bool> {

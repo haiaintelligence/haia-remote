@@ -1,5 +1,6 @@
 mod keyboard;
 pub mod ucsn_password;
+pub mod ucsn_password_remote;
 /// cbindgen:ignore
 pub mod platform;
 #[cfg(not(any(target_os = "android", target_os = "ios")))]
